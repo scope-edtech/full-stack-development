@@ -18,6 +18,19 @@ function trackContact(root) {
 }
 trackContact(document);
 document.querySelectorAll('a[href="#enquire"]').forEach(a => a.addEventListener('click', () => event('scope_enquiry_cta_click')));
+// Paste your Google Apps Script web-app URL here to save leads to the Google Sheet.
+const LEADS_ENDPOINT = '';
+function saveLead(data, requestedCourse, placement){
+ if(!LEADS_ENDPOINT) return;
+ try{
+  const body = new URLSearchParams({
+   course: requestedCourse, name: data.get('name')||'', phone: data.get('phone')||'', email: data.get('email')||'',
+   qualification: data.get('qualification')||'', mode: data.get('mode')||'', placement: placement||'',
+   page: location.href
+  });
+  fetch(LEADS_ENDPOINT, {method:'POST', mode:'no-cors', body});
+ }catch(err){}
+}
 function bindForm(form, placement) {
  form.addEventListener('submit', function(e) {
   e.preventDefault();
@@ -26,6 +39,7 @@ function bindForm(form, placement) {
   const text = 'Hello SCOPE, I would like course details, fees and batch information for '+requestedCourse+'.\n\nName: '+data.get('name')+'\nMobile: '+data.get('phone')+'\nEmail: '+(data.get('email')||'Not provided')+'\nQualification: '+data.get('qualification')+'\nStudy mode: '+data.get('mode');
   const url = 'https://wa.me/918530388815?text='+encodeURIComponent(text);
   state.submitted = true;
+  saveLead(data, requestedCourse, placement === 'popup' ? state.activeType : placement);
   remember('submitted');
   event('scope_enquiry_whatsapp_open', {placement: placement === 'popup' ? state.activeType : placement, program_interest: requestedCourse});
   form.querySelector('[role="status"]').textContent = 'Please send the prepared message in WhatsApp to complete your enquiry.';
