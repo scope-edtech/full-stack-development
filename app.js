@@ -19,7 +19,7 @@ function trackContact(root) {
 trackContact(document);
 document.querySelectorAll('a[href="#enquire"]').forEach(a => a.addEventListener('click', () => event('scope_enquiry_cta_click')));
 // Paste your Google Apps Script web-app URL here to save leads to the Google Sheet.
-const LEADS_ENDPOINT = '';
+const LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyCRC4OYmWa_l3r89rKtw-2BYEB78pFtjTb4FmI7_GG3ycC1-oG4Ncegjb8KBHGyYuXHQ/exec';
 function saveLead(data, requestedCourse, placement){
  if(!LEADS_ENDPOINT) return;
  try{
